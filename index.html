@@ -1,61 +1,18 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#176b55">
-  <title>Базарок.by — объявления Беларуси</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#176b55">
+  <title>Базарок.by — объявления Беларуси</title><link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="#">Базарок<span>.by</span></a>
-    <div class="actions">
-      <button id="favBtn" class="ghost">Избранное</button>
-      <button id="authBtn" class="ghost">Войти</button>
-      <button id="addBtn" class="primary">＋ Подать объявление</button>
-    </div>
-  </header>
-  <main>
-    <section class="hero">
-      <h1>Покупай и продавай рядом</h1>
-      <p>Объявления от людей по всей Беларуси</p>
-      <div class="search">
-        <input id="searchInput" placeholder="Что ищем? Например, велосипед">
-        <select id="cityFilter"><option value="">Все города</option></select>
-        <button id="searchBtn" class="primary">Найти</button>
-      </div>
-    </section>
-    <section class="content">
-      <div class="section-head"><h2 id="listTitle">Свежие объявления</h2><span id="status"></span></div>
-      <div id="grid" class="grid"><div class="empty">Загружаем объявления…</div></div>
-    </section>
-  </main>
-  <dialog id="authDialog">
-    <button class="x" data-close="authDialog">×</button>
-    <h2>Вход или регистрация</h2>
-    <p class="muted">Укажи электронную почту. Мы отправим ссылку для входа.</p>
-    <form id="authForm">
-      <input id="email" type="email" placeholder="Электронная почта" required>
-      <button class="primary" type="submit">Получить ссылку</button>
-    </form>
-    <p id="authMessage" class="muted"></p>
-  </dialog>
-  <dialog id="listingDialog">
-    <button class="x" data-close="listingDialog">×</button>
-    <h2>Новое объявление</h2>
-    <form id="listingForm">
-      <input id="title" placeholder="Название товара" maxlength="100" required>
-      <textarea id="description" placeholder="Описание" rows="4" required></textarea>
-      <div class="two"><input id="price" type="number" min="0" step="0.01" placeholder="Цена, BYN" required><input id="city" placeholder="Город" required></div>
-      <input id="category" placeholder="Категория (например, Техника)">
-      <input id="photo" type="file" accept="image/*">
-      <button class="primary" type="submit">Опубликовать</button>
-    </form>
-    <p id="listingMessage" class="muted"></p>
-  </dialog>
-  <footer>Базарок.by · Доска объявлений Беларуси</footer>
-  <script src="app.js"></script>
-</body>
-</html>
+<header class="top"><a class="brand" href="#">Базарок<span>.by</span></a><div class="actions"><button id="favBtn" class="ghost">♡ Избранное</button><button id="authBtn" class="ghost">Войти</button><button id="adminBtn" class="ghost" hidden>Модерация</button><button id="addBtn" class="primary">＋ Подать объявление</button></div></header>
+<main><section class="hero"><h1>Покупай и продавай рядом</h1><p>Объявления от людей по всей Беларуси</p><div class="search"><input id="searchInput" placeholder="Что ищем? Например, велосипед"><select id="cityFilter"><option value="">Вся Беларусь</option></select><select id="categoryFilter"><option value="">Все категории</option></select><button id="searchBtn" class="primary">Найти</button></div></section>
+<section class="content"><div class="section-head"><h2 id="listTitle">Свежие объявления</h2><span id="status"></span></div><div id="grid" class="grid"><div class="empty">Загружаем объявления…</div></div></section></main>
+<dialog id="authDialog"><button class="x" data-close="authDialog">×</button><h2>Вход или регистрация</h2><p class="muted">Укажи электронную почту. Мы отправим ссылку для входа.</p><form id="authForm"><input id="email" type="email" placeholder="Электронная почта" required><button class="primary" type="submit">Получить ссылку</button></form><p id="authMessage" class="muted"></p></dialog>
+<dialog id="accountDialog"><button class="x" data-close="accountDialog">×</button><h2>Мой аккаунт</h2><p id="accountEmail" class="muted"></p><button id="signOutBtn" class="ghost">Выйти из аккаунта</button></dialog>
+<dialog id="reportDialog"><button class="x" data-close="reportDialog">×</button><h2>Пожаловаться на объявление</h2><form id="reportForm"><input id="reportListingId" type="hidden"><label class="field-label" for="reportReason">Причина жалобы</label><select id="reportReason" required><option value="">Выбери причину</option><option>Мошенничество или обман</option><option>Запрещённый товар или услуга</option><option>Неверная цена или описание</option><option>Спам или дублирующее объявление</option><option>Оскорбления или неприемлемый контент</option><option>Другое</option></select><textarea id="reportDetails" rows="3" maxlength="1000" placeholder="Подробности (необязательно)"></textarea><button class="primary" type="submit">Отправить жалобу</button></form><p id="reportMessage" class="muted"></p></dialog>
+<dialog id="adminDialog" class="wide-dialog"><button class="x" data-close="adminDialog">×</button><h2>Панель модерации</h2><p class="muted">Проверяй жалобы и управляй объявлениями. Действия доступны только администратору.</p><div class="admin-tabs"><button id="reportsTab" class="primary" type="button">Жалобы</button><button id="listingsTab" class="ghost" type="button">Объявления</button></div><div id="adminContent" class="admin-content">Загружаем данные…</div></dialog>
+<dialog id="listingDialog"><button class="x" data-close="listingDialog">×</button><h2>Новое объявление</h2><form id="listingForm"><input id="title" placeholder="Название товара" maxlength="100" required><textarea id="description" placeholder="Описание" rows="4" required></textarea><div class="two"><input id="price" type="number" min="0" step="0.01" placeholder="Цена, BYN"><select id="city" required></select></div><label class="field-label" for="mainCategory">Раздел</label><select id="mainCategory" required></select><label class="field-label" for="subCategory">Категория</label><select id="subCategory" required></select><input id="photo" type="file" accept="image/*"><button class="primary" type="submit">Опубликовать</button></form><p id="listingMessage" class="muted"></p></dialog>
+<footer>Базарок.by · Доска объявлений Беларуси</footer><script src="app.js"></script>
+</body></html>
